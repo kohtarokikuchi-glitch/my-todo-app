@@ -44,7 +44,10 @@ function App() {
     setTasks([...tasks, { id, text, done: false }])
     setNewTaskId(id)
     setInput('')
-    inputRef.current?.focus()
+    if (inputRef.current) {
+      inputRef.current.value = ''
+      inputRef.current.focus()
+    }
   }
 
   const toggleTask = (id) => {
@@ -64,7 +67,7 @@ function App() {
   }
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && canAdd) addTask()
+    if (e.key === 'Enter' && !e.nativeEvent.isComposing && canAdd) addTask()
   }
 
   const doneCount = tasks.filter((t) => t.done).length
